@@ -3,7 +3,16 @@ export const skillGroups = [
     id: "languages",
     title: "Languages",
     icon: "code",
-    skills: ["JavaScript", "TypeScript", "Python", "Java", "SQL", "HTML", "CSS"],
+    skills: [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Java",
+      "PHP",
+      "SQL",
+      "HTML",
+      "CSS",
+    ],
   },
   {
     id: "frontend",
@@ -29,6 +38,7 @@ export const skillGroups = [
       "Flask",
       "FastAPI (Uvicorn, Pydantic)",
       "Spring Boot",
+      "Laravel",
     ],
   },
   {
