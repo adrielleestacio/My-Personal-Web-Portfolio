@@ -1,5 +1,8 @@
 import { ArrowDown, Download, MapPin, Mail } from "lucide-react";
 import { profile, highlights } from "@/data/profile";
+import { Typewriter } from "./Typewriter";
+import { Magnetic } from "./Magnetic";
+import { TiltCard } from "./TiltCard";
 
 export const HeroSection = () => {
   return (
@@ -12,16 +15,21 @@ export const HeroSection = () => {
           <div className="animate-fade-in flex justify-center opacity-0">
             <div
               data-cursor="Hi, I'm Adrielle 👋"
-              className="rounded-full bg-linear-to-br from-primary to-primary/25 p-1 shadow-[0_0_35px_hsl(var(--primary)/0.3)]"
+              className="relative rounded-full"
             >
-              <img
-                src={profile.photo}
-                alt={`Portrait of ${profile.fullName}`}
-                width="560"
-                height="560"
-                fetchPriority="high"
-                className="h-28 w-28 rounded-full object-cover md:h-36 md:w-36"
-              />
+              {/* A rim light orbiting slowly behind the portrait. */}
+              <span aria-hidden="true" className="orbit-ring -inset-3" />
+
+              <div className="rounded-full bg-linear-to-br from-primary to-primary/25 p-1 shadow-[0_0_35px_hsl(var(--primary)/0.3)]">
+                <img
+                  src={profile.photo}
+                  alt={`Portrait of ${profile.fullName}`}
+                  width="560"
+                  height="560"
+                  fetchPriority="high"
+                  className="h-28 w-28 rounded-full object-cover md:h-36 md:w-36"
+                />
+              </div>
             </div>
           </div>
 
@@ -43,8 +51,22 @@ export const HeroSection = () => {
             </span>
           </h1>
 
-          <p className="animate-fade-in-delay-3 text-lg font-medium text-foreground/90 opacity-0 md:text-xl">
-            {profile.role} · {profile.tagline}
+          {/* The height is reserved for two lines on phones, where the
+              longer lines wrap — otherwise the whole hero jumps as it types. */}
+          <p className="animate-fade-in-delay-3 min-h-[3.5em] text-lg font-medium opacity-0 md:min-h-[2em] md:text-xl">
+            {/* A screen reader lands on whatever half-typed fragment is in
+                the DOM at that moment, so the animation is hidden from it and
+                the whole list is announced once instead. */}
+            <span className="sr-only">
+              {profile.roles.map((role) => `I'm ${role}.`).join(" ")}
+            </span>
+            <span aria-hidden="true">
+              <span className="text-foreground/70">I&apos;m </span>
+              <Typewriter
+                words={profile.roles}
+                className="font-semibold text-primary"
+              />
+            </span>
           </p>
 
           <p className="animate-fade-in-delay-3 mx-auto max-w-2xl text-base text-muted-foreground opacity-0 md:text-lg">
@@ -66,37 +88,48 @@ export const HeroSection = () => {
           </div>
 
           <div className="animate-fade-in-delay-4 flex flex-col items-center justify-center gap-4 pt-2 opacity-0 sm:flex-row">
-            <a
-              href="#projects"
-              data-cursor="See what I've built"
-              className="cosmic-button"
-            >
-              View My Work
-            </a>
-            <a
-              href={profile.resumeUrl}
-              download
-              data-cursor="Download my CV"
-              className="ghost-button"
-            >
-              <Download size={16} aria-hidden="true" />
-              Download Résumé
-            </a>
+            <Magnetic>
+              <a
+                href="#projects"
+                data-cursor="See what I've built"
+                className="cosmic-button"
+              >
+                View My Work
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={profile.resumeUrl}
+                download
+                data-cursor="Download my CV"
+                className="ghost-button"
+              >
+                <Download size={16} aria-hidden="true" />
+                Download Résumé
+              </a>
+            </Magnetic>
           </div>
 
           <dl className="animate-fade-in-delay-5 mx-auto grid max-w-2xl grid-cols-1 gap-4 pt-8 opacity-0 sm:grid-cols-3">
             {highlights.map((item) => (
-              <div
+              <TiltCard
                 key={item.label}
-                className="rounded-xl border border-border bg-card/60 p-4 backdrop-blur-sm"
+                max={10}
+                className="h-full rounded-xl border border-border bg-card/60 p-4"
               >
-                <dt className="text-sm font-semibold text-primary">
+                {/* The blur gets its own layer: backdrop-filter on the card
+                    face itself would flatten the 3D group and kill the depth. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-[inherit] backdrop-blur-sm"
+                />
+                <dt className="layer-3d text-sm font-semibold text-primary [--z:26px]">
                   {item.label}
                 </dt>
-                <dd className="mt-1 text-sm text-muted-foreground">
+                <dd className="layer-3d mt-1 text-sm text-muted-foreground [--z:14px]">
                   {item.detail}
                 </dd>
-              </div>
+              </TiltCard>
             ))}
           </dl>
         </div>

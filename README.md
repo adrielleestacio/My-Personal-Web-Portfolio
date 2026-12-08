@@ -32,8 +32,8 @@ All copy lives in `src/data/` so the components never need touching:
 | `src/data/education.js`   | Education history and seminars                  |
 
 The résumé served by the **Download CV** buttons is
-`public/resume/Adrielle-Estacio-Resume.docx` — replace that file to update it
-(a PDF works too; just update `resumeUrl` in `profile.js`).
+`public/resume/Adrielle-Estacio-Resume.pdf`; update that file and `resumeUrl` in
+`src/data/profile.js` if its path changes.
 
 ## Contact form
 
